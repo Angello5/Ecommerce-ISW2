@@ -1,0 +1,279 @@
+/* Reset y generales */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f8f9fa;
+}
+
+main {
+  padding: 2rem;
+}
+
+/* Header */
+header {
+  background-color: #343a40;
+  color: white;
+  text-align: center;
+}
+
+/* NAVBAR */
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.5rem 1rem;
+  background-color: #343a40;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.3rem;
+  color: white;
+  font-weight: bold;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: white;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+.nav-links li a:hover {
+  background-color: #495057;
+}
+
+#usuario-sesion {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+#usuario-sesion button {
+  background-color: #dc3545;
+  border: none;
+  color: white;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+#usuario-sesion button:hover {
+  background-color: #c82333;
+}
+
+/* Footer */
+footer {
+  background-color: #343a40;
+  color: white;
+  text-align: center;
+  padding: 0rem;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+/* Productos */
+.catalogo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.producto {
+  width: 280px;
+  background-color: white;
+  border: 1px solid #ddd;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.producto img {
+  display: block;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+button {
+  background-color: #70bd18;
+  border: none;
+  color: white;
+  padding: 0.5rem 0.7rem;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+button:hover {
+  background-color: #b0d316;
+}
+
+/* Formularios */
+.formulario {
+  background: white;
+  padding: 2rem;
+  max-width: 400px;
+  margin: 2rem auto;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.formulario input {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 0.3rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Menú de Categorías */
+.menu-categorias {
+  background-color: #f0f0f0;
+  padding: 1rem 0;
+  text-align: center;
+  margin-bottom: 1rem; /* añadido para espacio visual */
+}
+
+.menu-horizontal {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.menu-horizontal > li {
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.categoria-toggle {
+  background: none;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  color: #333;
+  font-size: 1rem;
+}
+
+.categoria-toggle:hover {
+  background-color: #ddd;
+  border-radius: 5px;
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 2.5rem;
+  left: 0;
+  background-color: white;
+  border: 1px solid #ccc;
+  padding: 0.5rem 0;
+  list-style: none;
+  min-width: 180px;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.submenu li {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  color: #333;
+  text-align: left;
+}
+
+.submenu li:hover {
+  background-color: #eee;
+}
+
+/* Mostrar submenu al hacer hover en escritorio */
+@media (min-width: 769px) {
+  .menu-horizontal > li:hover .submenu {
+    display: block;
+  }
+
+  .nav-container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* Mostrar submenu al hacer clic en móvil */
+.categoria-toggle.active + .submenu {
+  display: block;
+}
+
+/* Responsive: móvil */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    display: none;
+    background-color: #343a40;
+    margin-top: 1rem;
+    padding: 1rem;
+  }
+
+  .nav-links li {
+    margin: 0.5rem 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .submenu {
+    position: static;
+    box-shadow: none;
+    border: none;
+    background-color: #f7f7f7;
+    padding-left: 1rem;
+    margin-top: 0.5rem; /* mejora visual opcional */
+  }
+
+  .submenu li {
+    text-align: left;
+  }
+
+  #usuario-sesion {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 0.5rem;
+  }
+}

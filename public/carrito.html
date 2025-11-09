@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carrito de Compras</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+    <script src="https://js.stripe.com/v3/"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="nav-container">
+          <div class="nav-left">
+            <div class="logo">Tienda Virtual</div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+          </div>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="carrito.html">Carrito</a></li>
+            <li id="usuario-sesion"></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <h2>🛒 Productos en tu carrito:</h2>
+      <ul id="lista-carrito"></ul>
+
+      <div id="total-carrito" style="margin-top: 1rem"></div>
+
+      <h3>¿Cómo deseas recibir tu pedido?</h3>
+      <label>
+        <input type="radio" name="entrega" value="tienda" checked />
+        Recojo en tienda (S/ 0.00) </label
+      ><br />
+      <label>
+        <input type="radio" name="entrega" value="delivery" />
+        Delivery a domicilio (S/ 15.00)
+      </label>
+
+      <div id="campo-direccion" style="display: none; margin-top: 10px">
+        <label for="direccion">Dirección de entrega:</label><br />
+        <input
+          type="text"
+          id="direccion"
+          placeholder="Ej: Av. Siempre Viva 742"
+          style="width: 300px; padding: 5px"
+        />
+      </div>
+
+      <div style="margin-top: 1.5rem">
+        <button onclick="vaciarCarrito()">🗑 Vaciar carrito</button>
+        <button onclick="finalizarCompra()">✅ Finalizar compra</button>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Mi Tienda Virtual</p>
+    </footer>
+
+    <!-- SESIÓN -->
+    <script>
+      const navUsuario = document.getElementById("usuario-sesion");
+      const datos = JSON.parse(localStorage.getItem("usuarioActivo"));
+
+      if (navUsuario) {
+        if (datos && datos.nombre && datos.apellido) {
+          const nombreMostrado = datos.nombre.split(" ")[0];
+          const apellidoMostrado = datos.apellido.split(" ")[0];
+          navUsuario.innerHTML = `
+          <span>👤 ${nombreMostrado} ${apellidoMostrado}</span>
+          <button onclick="cerrarSesion()" style="margin-left: 10px;">Cerrar sesión</button>
+        `;
+        } else {
+          navUsuario.innerHTML = `<a href="login.html">Login</a>`;
+        }
+      }
+
+      function cerrarSesion() {
+        localStorage.removeItem("usuarioActivo");
+        window.location.reload();
+      }
+
+      function toggleMenu() {
+        document.getElementById("nav-links").classList.toggle("active");
+      }
+    </script>
+
+    <!-- FUNCIONALIDAD DEL CARRITO -->
+    <script src="js/carrito.js"></script>
+  </body>
+</html>

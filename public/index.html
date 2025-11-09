@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tienda Virtual</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="nav-container">
+          <div class="nav-left">
+            <div class="logo">Tienda Virtual</div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+          </div>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="carrito.html">Carrito</a></li>
+            <li id="usuario-sesion"></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- MENÚ DE CATEGORÍAS -->
+      <section class="menu-categorias">
+        <ul class="menu-horizontal">
+          <li>
+            <button class="categoria-toggle">HOMBRE</button>
+            <ul class="submenu">
+              <li onclick="filtrarPorCategoria('Ropa')">Ropa</li>
+              <li onclick="filtrarPorCategoria('Ropa Interior y Pijamas')">
+                Ropa Interior y Pijamas
+              </li>
+              <li onclick="filtrarPorCategoria('Marcas de Jeans')">
+                Marcas de Jeans
+              </li>
+              <li onclick="filtrarPorCategoria('Marcas')">Marcas</li>
+              <li onclick="filtrarPorCategoria('Marcas Surf')">Marcas Surf</li>
+              <li onclick="filtrarPorCategoria('Accesorios')">Accesorios</li>
+            </ul>
+          </li>
+          <li>
+            <button class="categoria-toggle">MUJER</button>
+            <ul class="submenu">
+              <li onclick="filtrarPorCategoria('Ropa')">Ropa</li>
+              <li onclick="filtrarPorCategoria('Lencería y Ropa Interior')">
+                Lencería y Ropa Interior
+              </li>
+              <li onclick="filtrarPorCategoria('Solo Jeans')">Solo Jeans</li>
+              <li onclick="filtrarPorCategoria('Marcas de Jeans')">
+                Marcas de Jeans
+              </li>
+              <li onclick="filtrarPorCategoria('Marcas Destacadas')">
+                Marcas Destacadas
+              </li>
+              <li onclick="filtrarPorCategoria('Marcas Urbanas y Surf')">
+                Marcas Urbanas y Surf
+              </li>
+              <li onclick="filtrarPorCategoria('Ropas de Baño')">
+                Ropa de Baño
+              </li>
+            </ul>
+          </li>
+          <li>
+            <button class="categoria-toggle">NIÑOS</button>
+            <ul class="submenu">
+              <li onclick="filtrarPorCategoria('Ropas Niñas 2-8')">
+                Niñas 2-8
+              </li>
+              <li onclick="filtrarPorCategoria('Ropas Niñas 8-16')">
+                Niñas 8-16
+              </li>
+              <li onclick="filtrarPorCategoria('Ropas Niños 2-8')">
+                Niños 2-8
+              </li>
+              <li onclick="filtrarPorCategoria('Ropas Niños 8-16')">
+                Niños 8-16
+              </li>
+              <li onclick="filtrarPorCategoria('Ropas para bebé')">Bebé</li>
+              <li onclick="filtrarPorCategoria('Liquidación')">Liquidación</li>
+              <li onclick="filtrarPorCategoria('Marcas Destacadas')">
+                Marcas Destacadas
+              </li>
+            </ul>
+          </li>
+          <li>
+            <button class="categoria-toggle">ZAPATOS</button>
+            <ul class="submenu">
+              <li onclick="filtrarPorCategoria('Zapatillas')">Zapatillas</li>
+              <li onclick="filtrarPorCategoria('Zapatos Mujer')">Mujer</li>
+              <li onclick="filtrarPorCategoria('Zapatos Hombre')">Hombre</li>
+              <li onclick="filtrarPorCategoria('Zapatos Niños')">Niños</li>
+              <li onclick="filtrarPorCategoria('Tendencias')">Tendencias</li>
+              <li onclick="filtrarPorCategoria('Marcas Destacadas')">
+                Marcas Destacadas
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- CATÁLOGO -->
+      <section id="catalogo" class="catalogo-grid"></section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Mi Tienda Virtual</p>
+    </footer>
+
+    <!-- SESIÓN -->
+    <script>
+      const navUsuario = document.getElementById("usuario-sesion");
+      const datos = JSON.parse(localStorage.getItem("usuarioActivo"));
+      if (navUsuario) {
+        if (datos && datos.nombre && datos.apellido) {
+          const nombreMostrado = datos.nombre.split(" ")[0];
+          const apellidoMostrado = datos.apellido.split(" ")[0];
+          navUsuario.innerHTML = `
+          <span>👤 ${nombreMostrado} ${apellidoMostrado}</span>
+          <button onclick="cerrarSesion()">Cerrar sesión</button>
+        `;
+        } else {
+          navUsuario.innerHTML = `<a href="login.html">Login</a>`;
+        }
+      }
+      function cerrarSesion() {
+        localStorage.removeItem("usuarioActivo");
+        window.location.reload();
+      }
+    </script>
+
+    <!-- JS RESPONSIVE -->
+    <script>
+      function toggleMenu() {
+        document.getElementById("nav-links").classList.toggle("active");
+      }
+
+      document.querySelectorAll(".categoria-toggle").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const alreadyOpen = btn.classList.contains("active");
+          document.querySelectorAll(".categoria-toggle").forEach((b) => {
+            b.classList.remove("active");
+            b.nextElementSibling.style.display = "none";
+          });
+          if (!alreadyOpen) {
+            btn.classList.add("active");
+            btn.nextElementSibling.style.display = "block";
+          }
+        });
+      });
+    </script>
+
+    <!-- PRODUCTOS -->
+    <script src="js/funciones.js"></script>
+  </body>
+</html>
